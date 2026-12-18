@@ -1,0 +1,77 @@
+# ============================================================
+#  VoidAuth - configuratie
+#  Kleurcodes met &  (bv. &a = groen, &c = rood, &l = vet)
+#  Na wijzigingen: /voidauth reload
+#  (wereldnamen wijzigen vereist een server restart)
+# ============================================================
+
+# Wereld waar spelers inloggen. Wordt automatisch aangemaakt als void-wereld.
+auth-world: auth_void
+
+# Wereld waar spelers naartoe gaan na het inloggen als er geen opgeslagen locatie is
+survival-world: world
+
+# Waar spelers verschijnen in de void-wereld
+auth-spawn:
+  x: 0.5
+  y: 65.0
+  z: 0.5
+  yaw: 0.0
+
+# Platform onder de spawn (zodat spelers niet in de void vallen)
+platform:
+  enabled: true
+  material: GLASS
+  radius: 2          # 2 = 5x5 blokken, 1 = 3x3, 0 = 1 blok
+
+# Seconden voordat een niet-ingelogde speler wordt gekickt (0 = uitgeschakeld)
+login-timeout-seconds: 60
+
+# Aantal foute wachtwoorden voordat een speler wordt gekickt
+max-login-attempts: 5
+
+# Minimale wachtwoordlengte bij /register
+min-password-length: 6
+
+# Commando's die een niet-ingelogde speler mag gebruiken (zonder /)
+allowed-commands:
+  - login
+  - l
+  - register
+  - reg
+
+# Wat is geblokkeerd voor niet-ingelogde spelers? (true = geblokkeerd)
+restrictions:
+  movement: true
+  chat: true
+  commands: true
+  interaction: true      # rechtermuisknop op blokken/entities
+  block-break-place: true
+  item-drop-pickup: true
+  inventory: true
+  damage: true           # speler is onkwetsbaar tijdens het inloggen
+
+# Alle berichten. Laat een bericht leeg ("") om het niet te sturen.
+# Placeholders: {min} {remaining} {player}
+messages:
+  prefix: "&8[&bAuth&8] &r"
+  welcome-login: "&eWelkom terug! Log in met &6/login <wachtwoord>"
+  welcome-register: "&eWelkom! Maak een account met &6/register <wachtwoord> <wachtwoord>"
+  login-success: "&aJe bent ingelogd. Veel plezier!"
+  register-success: "&aJe account is aangemaakt en je bent ingelogd. Veel plezier!"
+  already-logged-in: "&cJe bent al ingelogd."
+  already-registered: "&cJe hebt al een account. Gebruik &6/login <wachtwoord>"
+  not-registered: "&cJe hebt nog geen account. Gebruik &6/register <wachtwoord> <wachtwoord>"
+  usage-login: "&cGebruik: /login <wachtwoord>"
+  usage-register: "&cGebruik: /register <wachtwoord> <wachtwoord>"
+  password-mismatch: "&cDe wachtwoorden komen niet overeen."
+  password-too-short: "&cJe wachtwoord moet minimaal {min} tekens lang zijn."
+  wrong-password: "&cFout wachtwoord. Nog {remaining} poging(en)."
+  too-many-attempts: "&cTe veel foute pogingen."
+  timeout-kick: "&cJe hebt te lang gewacht met inloggen."
+  must-login: "&cLog eerst in met /login of /register."
+  no-permission: "&cJe hebt hier geen toestemming voor."
+  admin-usage: "&cGebruik: /voidauth <unregister <speler>|reload>"
+  admin-unregistered: "&aAccount van {player} is verwijderd."
+  admin-not-found: "&cSpeler niet gevonden of niet geregistreerd."
+  admin-reload: "&aConfiguratie herladen."

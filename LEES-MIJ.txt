@@ -1,0 +1,3 @@
+Upload ALLE bestanden uit deze map naar GitHub (Add file > Upload files).
+Maak daarna het bestand .github/workflows/build.yml aan (zie de uitleg in de chat).
+De inhoud daarvan staat in build.yml in deze map.

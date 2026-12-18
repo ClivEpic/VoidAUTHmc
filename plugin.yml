@@ -1,0 +1,22 @@
+name: VoidAuth
+version: 1.0.0
+main: dev.voidauth.VoidAuth
+api-version: '1.21'
+description: Login in een void-wereld, daarna terug naar je laatste survival-locatie.
+commands:
+  login:
+    description: Log in met je wachtwoord
+    usage: /login <wachtwoord>
+    aliases: [l]
+  register:
+    description: Maak een account aan
+    usage: /register <wachtwoord> <wachtwoord>
+    aliases: [reg]
+  voidauth:
+    description: Admin commando's voor VoidAuth
+    usage: /voidauth <unregister <speler>|reload>
+    permission: voidauth.admin
+permissions:
+  voidauth.admin:
+    description: Toegang tot /voidauth
+    default: op
